@@ -1,0 +1,35 @@
+{% extends 'adminhome.html' %}
+
+<!-- page start -->
+{% block page %}
+<h1>Add SubCategory Here!!!</h1>
+<br/>
+<font color="blue">{{output}}</font>
+<form method="post" action="/myadmin/addsubcategory/" enctype="multipart/form-data">
+{% csrf_token %}    
+  <div class="form-group">
+    <label for="catname">Category Name:</label>
+    <select class="form-control" name="catname" placeholder="Enter category name">
+        <option>Select Category</option>
+        {% for row in clist %}
+        <option>{{row.catname}}</option>
+        {% endfor %}
+    </select
+  </div>
+  <br/>
+ <div class="form-group">
+    <label for="catname">SubCategory Name:</label>
+    <input type="text" class="form-control" name="subcatname" placeholder="Enter subcategory name">
+  </div>
+  <br/>    
+  <div class="form-group">
+    <label for="caticon">SubCategory Icon:</label>
+    <input  type="file" class="form-control" name="subcaticon" >
+  </div>
+  <br/>
+  <button type="submit" class="btn btn-success">Add SubCategory</button>
+</form>
+
+{% endblock page %}
+<!-- page ends -->
+

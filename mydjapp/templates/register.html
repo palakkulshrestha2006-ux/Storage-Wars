@@ -1,0 +1,86 @@
+{% extends 'master_template.html' %}
+
+{% block content %}
+
+<style>
+.inptgrp
+{
+ width:500px;
+ height:30px;
+ font-size:20px;	
+}	
+
+#btn
+{
+ height:30px;
+ width:100px;
+ font-size:15px;
+}
+
+.lbl
+{
+ font-size:20px;	
+}
+
+</style>
+
+<div class="box">
+
+<h2>Register Here!!!</h2>
+<h3 style="color:blue;">{{output}}</h3>
+<form method="post" action="/register/" >
+{% csrf_token %}	
+<table cellspacing="20" cellpadding="5" >
+
+<tr>
+<td class="lbl">Name</td>
+<td><input class="inptgrp" type="text" name="name" placeholder="Enter name" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">Email</td>
+<td><input class="inptgrp" type="text" name="email" placeholder="Enter email" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">Password</td>
+<td><input class="inptgrp" type="password" name="password" placeholder="Enter password" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">Mobile</td>
+<td><input class="inptgrp" type="text" name="mobile" placeholder="Enter mobile" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">Address</td>
+<td><textarea cols="61" rows="7" name="address" placeholder="Enter address"></textarea></td>	
+</tr>
+
+<tr>
+<td class="lbl">City</td>
+<td><select class="inptgrp" name="city">
+<option>Select City</option>
+<option>Indore</option>
+<option>Bhopal</option>
+<option>Ujjain</option>	
+</select></td>	
+</tr>
+
+<tr>
+<td class="lbl">Gender</td>
+<td>
+	<input type="radio" name="gender" value="male"/> Male
+	<input type="radio" name="gender" value="female"/> Female
+</td>	
+</tr>
+
+<tr>
+<td colspan="2"><center><input id="btn" type="submit" value="Register"/></center></td>	
+</tr>
+
+</table>
+</form>
+
+</div>
+{% endblock content %}

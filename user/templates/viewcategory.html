@@ -1,0 +1,38 @@
+{% extends 'userhome.html' %}
+
+<!-- page start -->
+{% block page %}
+
+<style>
+#categorymain
+{
+ min-height:300px;
+ width:650px;
+}
+.categorypart
+{
+ height:150px;
+ width:200px;
+ float:left;
+ border:1px solid black;
+ margin-right:10px;
+}    
+</style>
+
+<h1>Category >> </h1>
+<br/>
+<center>
+<div id="categorymain">
+    {% for row in clist %}
+        <div class="categorypart">
+            <img src="/media/{{row.caticonname}}" height="100" width="150" />
+            <br/>
+            <b>{{row.catname}}</b>    
+        </div>
+    {% endfor %}    
+</div>
+</center>
+
+{% endblock page %}
+<!-- page ends -->
+

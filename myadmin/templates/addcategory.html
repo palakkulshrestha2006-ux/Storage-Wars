@@ -1,0 +1,25 @@
+{% extends 'adminhome.html' %}
+
+<!-- page start -->
+{% block page %}
+<h1>Add Category Here!!!</h1>
+<br/>
+<font color="blue">{{output}}</font>
+<form method="post" action="/myadmin/addcategory/" enctype="multipart/form-data">
+{% csrf_token %}    
+  <div class="form-group">
+    <label for="catname">Category Name:</label>
+    <input type="text" class="form-control" name="catname" placeholder="Enter category name">
+  </div>
+  <br/>    
+  <div class="form-group">
+    <label for="caticon">Category Icon:</label>
+    <input  type="file" class="form-control" name="caticon" >
+  </div>
+  <br/>
+  <button type="submit" class="btn btn-success">Add Category</button>
+</form>
+
+{% endblock page %}
+<!-- page ends -->
+

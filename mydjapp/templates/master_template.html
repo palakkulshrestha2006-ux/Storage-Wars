@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+
+<title>Storage Wars</title>
+<link href="{% static './images/logo.png' %}" rel="icon" />
+
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+<script type="text/javascript" src="{% static 'jquery.dropotron-1.0.js' %}"></script>
+<script type="text/javascript" src="{% static 'jquery.slidertron-1.1.js' %}"></script>
+<script type="text/javascript">
+	$(function() {
+		$('#menu > ul').dropotron({
+			mode: 'fade',
+			globalOffsetY: 11,
+			offsetY: -15
+		});
+	});
+</script>
+</head>
+<body>
+
+<!-- wrapper starts -->	
+<div id="wrapper">
+
+	<!-- header starts -->
+    <div id="header">
+        {% block header %}
+		<div id="logo">
+			<h1><a href="#">Storage Wars</a></h1>
+		</div>
+		<div id="slogan">
+			<h2>Get The Best Deals</h2>
+		</div>
+        {% endblock header %}
+
+	</div>
+	<!-- header ends -->
+	
+	<!-- nav starts -->
+	<div id="menu">
+        {% block menu %}
+		<ul>
+			<li class="first"><a href="/">Home</a></li>
+			<li><a href="/about">About</a></li>
+			<li><a href="/contact">Contact</a></li>
+			<li>
+				<span class="opener">Services<b></b></span>
+				<ul>
+					<li><a href="/service">Blog</a></li>
+					<li><a href="#">Portfolio</a></li>
+				</ul>
+			</li>
+			<li><a href="/register">Register</a></li>
+			<li class="last"><a href="/login">Login</a></li>
+		</ul>
+        {% endblock menu %}
+		<br class="clearfix" />
+	</div>
+	<!-- nav ends -->
+
+	<!-- slider starts -->
+    {% block slider %} 
+	<script type="text/javascript">
+		$(function() {
+			$('#slider').slidertron({
+				viewerSelector: '.viewer',
+				indicatorSelector: '.indicator span',
+				reelSelector: '.reel',
+				slidesSelector: '.slide',
+				speed: 'slow',
+				advanceDelay: 4000
+			});
+		});
+	</script>
+	<div id="slider">
+		<div class="viewer">
+			<div class="reel">
+				<div class="slide">
+					<img src="{% static 'images/banner2.jpeg' %}" height="230" width="870" alt="" />
+				</div>
+				<div class="slide">
+					<img src="{% static 'images/banner1.jpeg' %}" height="230" width="870" alt="" />
+				</div>
+				<div class="slide">
+					<img src="{% static 'images/banner3.jpeg' %}" height="230" width="870" alt="" />
+				</div>
+				<div class="slide">
+					<img src="{% static 'images/banner1.jpeg' %}" height="230" width="870" alt="" />
+				</div>
+				<div class="slide">
+					<img src="{% static 'images/banner2.jpeg' %}" height="230" width="870" alt="" />
+				</div>
+			</div>
+		</div>
+		<div class="indicator">
+			<span>1</span>
+			<span>2</span>
+			<span>3</span>
+			<span>4</span>
+			<span>5</span>
+		</div>
+	</div>
+    {% endblock slider %}
+	<!-- slider ends -->
+
+	<!-- page start -->
+	<div id="page">
+        {% block page %}
+
+        <div id="content">
+            {% block content %}
+			<!-- write your content here -->
+			{% endblock content %}
+			<br class="clearfix" />
+		</div>
+
+
+		<div id="sidebar">
+            {% block sidebar %}
+			<div class="box">
+				<h3>Social Links</h3>
+				<ul class="list">
+					<li class="first"><a href="#">@Facebook</a></li>
+					<li><a href="#">@Gmail</a></li>
+					<li><a href="#">@Twitter</a></li>
+					<li class="last"><a href="#">@Instagram</a></li>
+				</ul>
+			</div>
+            {% endblock sidebar %}
+		</div>
+        {% endblock page %}
+		<br class="clearfix" />
+	</div>
+	<!-- page ends -->
+
+	<!-- bottom starts -->
+	{% block pagebottom %} 
+	<div id="page-bottom">
+		<div id="page-bottom-content">
+			<h3>About us</h3>
+			<p>
+				Lorem ipsum dolor sit amet consectetur adipisicing elit. In quod recusandae dolorum qui. Id nesciunt ipsam beatae amet voluptatibus voluptatem facere, dignissimos illo pariatur aut asperiores consequuntur totam sint commodi nisi. Similique fugiat recusandae molestiae a error tenetur! Voluptatem veritatis cupiditate id alias animi quidem incidunt accusamus iste vero sequi!
+			</p>
+		</div>
+		<div id="page-bottom-sidebar">
+			<h3>Quick Links</h3>
+			<ul class="list">
+				<li class="first"><a href="#">Home</a></li>
+				<li><a href="#">SignUp</a></li>
+				<li class="last"><a href="#">SignIn</a></li>
+			</ul>
+		</div>
+		<br class="clearfix" />
+	</div>
+	{% endblock pagebottom %}
+	<!-- bottom ends -->
+
+</div>
+<!-- wrapper ends -->
+
+<!-- footer starts -->
+<div id="footer">
+	<h1>&copy; Storage Wars. All rights reserved. Design by <a href="" rel="nofollow">DjangoBatch56</a></h1>.
+</div>
+<!-- footer ends -->
+
+</body>
+</html>

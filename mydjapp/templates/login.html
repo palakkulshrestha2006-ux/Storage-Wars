@@ -1,0 +1,53 @@
+{% extends 'master_template.html' %}
+
+{% block content %}
+
+<style>
+.inptgrp
+{
+ width:500px;
+ height:30px;
+ font-size:20px;	
+}	
+
+#btn
+{
+ height:30px;
+ width:100px;
+ font-size:15px;
+}
+
+.lbl
+{
+ font-size:20px;	
+}
+
+</style>
+
+<div class="box">
+
+<h2>Login Here!!!</h2>
+<h3 style="color:blue;">{{output}}</h3>
+<form method="post" action="/login/" >
+{% csrf_token %}	
+<table cellspacing="20" cellpadding="5" >
+
+<tr>
+<td class="lbl">Email</td>
+<td><input class="inptgrp" type="text" name="email" placeholder="Enter email" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">Password</td>
+<td><input class="inptgrp" type="password" name="password" placeholder="Enter password" /></td>	
+</tr>
+
+<tr>
+<td colspan="2"><center><input id="btn" type="submit" value="Login"/></center></td>	
+</tr>
+
+</table>
+</form>
+
+</div>
+{% endblock content %}

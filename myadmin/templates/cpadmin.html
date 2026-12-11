@@ -1,0 +1,36 @@
+{% extends 'adminhome.html' %}
+
+<!-- page start -->
+{% block page %}
+<h1>Change Password Here!!!</h1>
+
+<h3 style="color:blue;">{{output}}</h3>
+<form method="post" action="/myadmin/cpadmin/" >
+{% csrf_token %}	
+<table cellspacing="20" cellpadding="5" >
+
+<tr>
+<td class="lbl">Old Password</td>
+<td><input class="inptgrp" type="password" name="opassword" placeholder="Enter old password" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">New Password</td>
+<td><input class="inptgrp" type="password" name="npassword" placeholder="Enter new password" /></td>	
+</tr>
+
+<tr>
+<td class="lbl">Confirm New Password</td>
+<td><input class="inptgrp" type="password" name="cnpassword" placeholder="Enter confirm new password" /></td>	
+</tr>
+
+<tr>
+<td colspan="2"><center><input id="btn" type="submit" value="Login"/></center></td>	
+</tr>
+
+</table>
+</form>
+
+{% endblock page %}
+<!-- page ends -->
+
